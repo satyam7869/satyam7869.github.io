@@ -1,9 +1,23 @@
-# Satyam Prajapati — Data Engineering Portfolio
+# Satyam Prajapati | Data Engineering Portfolio
 
-This is the editable static backup of the updated portfolio. It includes Mini Satyam and its animation assets.
+[**View my portfolio**](https://satyam7869.github.io/) · [LinkedIn](https://in.linkedin.com/in/satyamprajapati) · [Data Engineering with Satyam](https://datawithsatyam.hashnode.dev/)
 
-- Keep index.html, the CSS/JS files and the assets folder together.
-- To publish on GitHub Pages, put these files at the root of the selected Pages branch. Keep the .nojekyll file alongside index.html.
-- Some existing technology logos load from external URLs; the portrait, avatar sprites, and custom Spark-family icons are included locally.
-- The original ChatGPT Sites link is not moved or changed by publishing a copy elsewhere.
-- Check the contact details before putting the source in a public repository.
+I build data pipelines that turn messy source data into reliable reporting. At Innoscale, I used MySQL for operational reporting and data quality checks. My projects build on that experience: I work through ingestion, validation, transformation, and how the finished data will be used.
+
+## Projects
+
+| Project | What I built |
+| --- | --- |
+| [E-Commerce Sales ETL](https://github.com/satyam7869/Ecommerce-ETL-Project) · **Completed** | A PySpark pipeline for customer, order, and payment CSVs. It validates schemas, handles missing values and duplicates, joins the cleaned data, and writes CSV and Parquet outputs for reporting. |
+| [E-Commerce Lakehouse](https://github.com/satyam7869/ecommerce-lakehouse) · **In progress** | A separate lakehouse project using AWS S3 and Databricks. The repo documents the source data, sample profiling, and Bronze-layer setup. |
+
+## Writing
+
+- [Data Engineering Tools (Astras): What They Do & Where They Fit](https://datawithsatyam.hashnode.dev/data-engineering-tools-astras-what-they-do-where-they-fit) — How tools fit together from ingestion to serving data.
+- [Why I Chose Data Engineering](https://datawithsatyam.hashnode.dev/why-i-chose-data-engineering) — How reporting and technical work led me to data engineering.
+
+## About this site
+
+The portfolio is built with HTML, CSS, and vanilla JavaScript and hosted on GitHub Pages. The on-page pipeline is an interactive menu: follow **Ingest → Process → Transform → Serve** to explore the site. There’s also light and dark mode and Mini-Satyam, a small on-page guide.
+
+To preview it locally, clone the repo and open `index.html` in your browser. Keep the stylesheet, JavaScript, and `assets/` folder alongside it. No build step is required.
