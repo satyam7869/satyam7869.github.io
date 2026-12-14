@@ -1,0 +1,130 @@
+/* The portrait floats visually into the page; only the stage floor and compact controls remain. */
+.future-hero .hero-stage-visual{margin:0;max-width:550px;justify-self:center;width:100%;min-width:0}
+.future-hero .hero-stage-visual::before{content:none}
+.hero-stage{
+  --stage-accent:#55dce7;
+  position:relative;min-width:0;isolation:isolate
+}
+html[data-theme=light] .hero-stage{--stage-accent:#137da0}
+.stage-space{height:clamp(285px,35vw,460px);position:relative;isolation:isolate;overflow:clip}
+.stage-ambient{position:absolute;inset:0 -3% 7%;background:radial-gradient(ellipse at 53% 62%,color-mix(in srgb,var(--stage-accent) 15%,transparent),transparent 62%);pointer-events:none}
+/* Low satin platform: a quiet, continuous top surface with a shallow front lip. */
+.hero-stage{
+  --platform-top:#263d50;
+  --platform-rim:#66809a;
+  --platform-side:#122133;
+  --platform-gloss:#a9d8ea38;
+  --platform-contact:#02080eca;
+  --portrait-wash:#f1f6ff67;
+  --portrait-mid:#d9e7fb29;
+}
+html[data-theme=light] .hero-stage{
+  --platform-top:#e2edf4;
+  --platform-rim:#a5bece;
+  --platform-side:#b8cbd9;
+  --platform-gloss:#ffffffb8;
+  --platform-contact:#1e354555;
+  --portrait-wash:#ffffff;
+  --portrait-mid:#faffffdb;
+}
+.hero-stage[data-scene="portrait"] .stage-ambient{
+  inset:-3% -3% 5%;
+  background:radial-gradient(ellipse 47% 48% at 50% 47%,var(--portrait-wash) 4%,var(--portrait-mid) 55%,transparent 100%);
+}
+.stage-floor{
+  position:absolute;left:9%;right:9%;bottom:2.7%;height:22%;
+  pointer-events:none
+}
+.stage-floor::before{
+  content:"";position:absolute;inset:34% 2% 5%;border-radius:50%;
+  background:linear-gradient(180deg,var(--platform-top),var(--platform-side) 68%);
+  border:1px solid color-mix(in srgb,var(--platform-rim) 48%,transparent);
+  box-shadow:0 13px 22px -10px var(--platform-contact)
+}
+.stage-floor span{
+  position:absolute;inset:20% 2% 15%;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 27%,var(--platform-gloss),transparent 66%),linear-gradient(140deg,var(--platform-top),color-mix(in srgb,var(--platform-side) 54%,var(--platform-top)) 91%);
+  border:1px solid color-mix(in srgb,var(--platform-rim) 56%,transparent);
+  box-shadow:inset 0 -1px 1px color-mix(in srgb,var(--platform-rim) 32%,transparent)
+}
+.stage-floor::after{
+  content:"";position:absolute;inset:28% 8% 23%;border-radius:50%;
+  border-top:1px solid color-mix(in srgb,var(--platform-rim) 22%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 41% 59%,transparent)
+}
+.stage-shadow{
+  position:absolute;z-index:1;bottom:10.1%;left:27%;right:27%;height:6%;
+  background:radial-gradient(ellipse at 50% 43%,var(--platform-contact) 2%,color-mix(in srgb,var(--platform-contact) 57%,transparent) 34%,transparent 72%);
+  pointer-events:none
+}
+.hero-stage[data-scene="coding"] .stage-shadow{left:21%;right:21%;height:6.5%}
+.hero-stage[data-scene="portrait"] .stage-shadow{opacity:.66}
+.stage-scene{position:absolute;inset:2% 0 12%;z-index:2;display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:end center;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .35s ease,visibility 0s .36s}
+.stage-scene.is-current{visibility:visible;opacity:1;transform:translateY(0);transition-delay:0s}
+.stage-actor{display:block;width:auto;height:100%;max-height:100%;max-width:96%;object-fit:contain;object-position:center bottom;transform-origin:50% 98%;filter:drop-shadow(0 0 14px #007ca92a)}
+.scene-portrait .stage-actor{width:min(90%,375px);height:96%;filter:drop-shadow(0 0 15px #4388a34c);mask-image:linear-gradient(#000 82%,#000e 91%,#0000 100%)}
+.scene-portrait.is-current .stage-actor{animation:stage-breathe 5s ease-in-out infinite}
+.stage-wave{width:auto;height:95%;aspect-ratio:192/208;background:url('assets/stage-wave-hd.webp') 0% 50%/400% 100% no-repeat;filter:drop-shadow(0 0 14px #168fbd29)}
+.scene-wave.is-current .stage-wave{animation:stage-wave 3.8s steps(1,end) infinite}
+.scene-coding .stage-actor{width:98%;height:95%;max-width:96%}
+.scene-coding.is-current .stage-actor{animation:stage-focus 2.5s ease-in-out infinite}
+.scene-laptop.is-current .stage-actor{animation:stage-shift 4.5s ease-in-out infinite}
+.scene-pipeline.is-current .stage-actor{animation:stage-present 3.7s ease-in-out infinite}
+.stage-signal{position:absolute;pointer-events:none;border-radius:50%;mix-blend-mode:screen}
+.coding-signal{width:36%;height:27%;left:42%;bottom:8%;background:radial-gradient(ellipse,#167aa326,transparent 73%)}
+.pipeline-signal{width:39%;height:31%;left:48%;top:37%;background:radial-gradient(ellipse,#1fbef643,transparent 69%)}
+.is-current .coding-signal{animation:stage-signal 1.9s ease-in-out infinite}
+.is-current .pipeline-signal{animation:stage-signal 2.7s ease-in-out infinite}
+.hero-stage.is-paused .stage-actor,.hero-stage.is-paused .stage-wave,.hero-stage.is-paused .stage-signal{animation-play-state:paused}
+.stage-footer{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:430px;margin:-4px auto 0;padding:0 3px}
+.stage-caption{min-width:0;display:grid;gap:2px}
+.stage-caption strong{font-size:clamp(.95rem,1.4vw,1.12rem);line-height:1.25}
+.stage-caption span{color:var(--muted);font:.72rem/1.35 ui-monospace,monospace}
+.stage-controls[hidden]{display:none}
+.stage-controls{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.stage-controls button{display:grid;place-items:center;min-width:37px;min-height:39px;padding:0;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--text);font:inherit;font-size:1rem;cursor:pointer}
+.stage-controls button:hover{background:color-mix(in srgb,var(--stage-accent) 12%,transparent);border-color:color-mix(in srgb,var(--stage-accent) 26%,transparent)}
+.stage-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stage-count{min-width:35px;text-align:center;color:var(--muted);font:600 .72rem/1 monospace;white-space:nowrap}
+.stage-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes stage-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.026)}}
+@keyframes stage-wave{0%,10%,48%,100%{background-position-x:0%}16%,36%{background-position-x:33.333%}22%,42%{background-position-x:66.667%}28%{background-position-x:100%}}
+@keyframes stage-focus{0%,100%{transform:scaleX(1)}37%{transform:scaleX(1.014) skewX(.65deg)}62%{transform:scaleX(.996) skewX(-.35deg)}}
+@keyframes stage-shift{0%,100%{transform:rotate(-.6deg) translateX(-2px)}50%{transform:rotate(1.2deg) translateX(3px)}}
+@keyframes stage-present{0%,100%{transform:rotate(0)}42%{transform:translateX(-3px) rotate(-1.4deg)}68%{transform:translateX(1px) rotate(.35deg)}}
+@keyframes stage-signal{0%,100%{opacity:.27;transform:scale(.92)}50%{opacity:.88;transform:scale(1.07)}}
+@media(max-width:850px){.future-hero .hero-stage-visual{width:min(100%,510px);margin:0 auto}.stage-space{height:clamp(282px,65vw,405px)}}
+@media(max-width:530px){.hero.future-hero{gap:23px}.stage-space{height:clamp(252px,77vw,349px)}.stage-footer{margin-inline:5%;padding:0}.stage-controls{gap:2px}.stage-controls button{min-width:35px}}
+@media(prefers-reduced-motion:reduce){.stage-scene{transition:none}.hero-stage .stage-actor,.hero-stage .stage-wave,.hero-stage .stage-signal{animation:none!important}}
+
+/* Actual gesture cels. Static artwork is the fallback until the sprite is decoded. */
+.pose-motion{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .gesture-ready .stage-actor{opacity:0;animation:none!important}
+  .gesture-ready .stage-signal{display:none}
+  .gesture-ready .pose-motion{
+    display:block;grid-area:1/1;width:auto;height:99%;max-width:100%;
+    aspect-ratio:576/624;
+    background-position:0 50%;background-repeat:no-repeat;background-size:500% 100%;
+    filter:drop-shadow(0 0 14px #007ca92a)
+  }
+  .gesture-ready .stage-actor{grid-area:1/1}
+  .gesture-ready.is-current .motion-coding{animation:pose-coding 6.15s steps(1,end) both}
+  .gesture-ready.is-current .motion-laptop{animation:pose-laptop 6.15s steps(1,end) both}
+  .gesture-ready.is-current .motion-pipeline{animation:pose-pipeline 6.15s steps(1,end) both}
+  .hero-stage.is-paused .gesture-ready.is-current .pose-motion{animation-play-state:paused}
+}
+@keyframes pose-coding{
+  0%,8%,16%,71%,82%,94%,100%{background-position-x:0%}
+  4%,12%,20%,76%,88%{background-position-x:25%}
+  24%,51%{background-position-x:50%}32%,45%{background-position-x:75%}
+  59%{background-position-x:100%}
+}
+@keyframes pose-laptop{
+  0%{background-position-x:0%}16%,47%{background-position-x:25%}
+  25%,40%{background-position-x:50%}54%{background-position-x:75%}67%,100%{background-position-x:100%}
+}
+@keyframes pose-pipeline{
+  0%{background-position-x:0%}18%{background-position-x:25%}
+  31%{background-position-x:50%}40%,65%,100%{background-position-x:75%}52%,83%{background-position-x:100%}
+}
