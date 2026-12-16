@@ -82,3 +82,8 @@ html[data-theme=light] .pipe-glyph{color:color-mix(in srgb,var(--signal) 30%,#14
 @media(max-width:520px){.pipe-track{grid-template-columns:minmax(0,1fr)}.pipe-node{flex-direction:row;align-items:center;padding:8px 10px}.pipe-link{height:12px;width:2px;margin-left:28px}.pipe-link::after{width:100%;height:65%;background:linear-gradient(transparent,#b4e8ff,transparent);animation-name:pipePacketVertical}.pipe-copy small{font-size:13px}}
 @keyframes pipePacketVertical{0%,9%{transform:translateY(-100%)}36%,100%{transform:translateY(170%)}}
 @media(prefers-reduced-motion:reduce){.pipe-link::after{display:none}}
+
+/* Interview detail pages open without replacing the portfolio tab. */
+#ecommerce-lakehouse,#dirty-cafe{scroll-margin-top:90px}
+.project .project-page-link{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;padding:5px 13px;margin-top:5px;border:1px solid var(--line);border-radius:9px;font-size:.875rem;font-weight:720;color:var(--accent);background:var(--panel);text-decoration:none}
+.project .project-page-link:hover{border-color:var(--accent)}
