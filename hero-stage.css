@@ -128,3 +128,21 @@ html[data-theme=light] .hero-stage{
   0%{background-position-x:0%}18%{background-position-x:25%}
   31%{background-position-x:50%}40%,65%,100%{background-position-x:75%}52%,83%{background-position-x:100%}
 }
+
+/* Invisible click halves leave the avatar stage clear; vertical touch scrolling still works. */
+.stage-space{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage-hit{position:absolute;inset:0 auto 0 0;width:50%;z-index:5;border:0;padding:0;border-radius:15px;background:transparent;cursor:grab;-webkit-tap-highlight-color:transparent}
+.stage-hit[hidden]{display:none}
+.stage-hit-next{left:50%}.stage-hit:active{cursor:grabbing}
+.stage-hit:focus-visible{outline:2px solid var(--stage-accent);outline-offset:-3px}
+.stage-gesture-hint{color:var(--muted);font:.8rem/1.35 system-ui,sans-serif;margin:0}
+.stage-hint-touch{display:none}
+@media(pointer:coarse){.stage-hint-desktop{display:none}.stage-hint-touch{display:inline}}
+
+.stage-footer{justify-content:center;min-height:40px}
+.stage-footer .stage-controls{position:absolute;inset-inline-end:2px}
+.stage-gesture-hint{text-align:center;animation:stage-hint-pulse 2.4s ease-in-out 2}
+@keyframes stage-hint-pulse{0%,100%{opacity:1}50%{opacity:.52}}
+@media(prefers-reduced-motion:reduce){.stage-gesture-hint{animation:none}}
+
+.stage-hint-touch{font-weight:750;letter-spacing:.09em}

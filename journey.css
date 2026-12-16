@@ -79,3 +79,29 @@ footer{color:var(--muted);font-size:.875rem;padding:12px 0 20px}
 @media(max-width:580px){.tool-bubble{width:39px;height:39px;left:56%}.tool-bubble svg{width:22px;height:22px}.tool-bubble:nth-child(2){right:55%;top:45%;--drift:-4px}}
 .work-note .work-tools{line-height:1.45}
 .work-tools b{color:var(--tool);font-weight:650;white-space:nowrap}
+.journey-theme{border:1px solid var(--edge);background:#1c2b40;color:inherit;padding:7px 11px;border-radius:9px;min-height:44px;font-size:.875rem;font-weight:700;white-space:nowrap}
+@media(max-width:520px){.top>.lab-title{display:none}}
+:root[data-theme="light"]{color-scheme:light;background:#edf5fc;color:#172b43;--muted:#405874;--edge:#b7ccdf;--accent:#08696f}
+:root[data-theme="light"] body{background:radial-gradient(ellipse at 58% 0%,#d7effb 0%,#edf5fc 63%)}
+[data-theme="light"] :is(a,button):focus-visible{outline-color:#08696f}
+[data-theme="light"] .story{background:#fbfdff}
+[data-theme="light"] [data-phase=bronze]{--tone:#90401f}
+[data-theme="light"] [data-phase=silver]{--tone:#3b597a}
+[data-theme="light"] [data-phase=gold]{--tone:#77520b}
+[data-theme="light"] .ticks i:not(.fill){background:#d5e4f1}
+[data-theme="light"] .stage{background:radial-gradient(ellipse at 25% 84%,#cce9fa 0,transparent 57%)}
+[data-theme="light"] .character::after{background:#6893b877}
+[data-theme="light"] :is(.receipt,.result,.order-list li,.source-flow span,.viz,.journey-theme,.controls button){background:#eef6fc;border-color:#b7ccdf;color:#172b43}
+[data-theme="light"] :is(.result,.receipt){border-left-color:var(--tone)}
+[data-theme="light"] .controls #next{background:var(--accent);color:white}
+[data-theme="light"] .order-list li.duplicate{background:#fff1ec;border-color:#d29a88}
+[data-theme="light"] .order-list li.duplicate span{color:#843726}
+[data-theme="light"] :is(.order-bar,.compare-row) strong{color:#172b43}
+[data-theme="light"] :is(.column-track,.compare-track){border-color:#97b5cd}
+[data-theme="light"] .compare-track{background:#d5e5f2}
+[data-theme="light"] .compare-track i{background:#087a85}
+[data-theme="light"] .compare-track .raw-bar{background:#ba634d}
+[data-theme="light"] .work-note{background:#e7f2fa;border-color:#abc5db}
+[data-theme="light"] .work-tools b{color:color-mix(in srgb,var(--tool) 35%,#15233b)}
+
+.journey-theme{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;line-height:1;font-size:1.25rem}
