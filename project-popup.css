@@ -1,0 +1,11 @@
+html.project-popup-active{overflow:hidden}
+.project-popup{position:fixed;inset:0;width:min(74rem,calc(100% - 2rem));height:min(58rem,calc(100dvh - 2rem));max-width:none;max-height:none;margin:auto;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text);box-shadow:0 20px 85px #0007;overflow:hidden}
+.project-popup::backdrop{background:#060d1bc2;backdrop-filter:blur(4px)}
+.project-popup-shell{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.project-popup-bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.35rem .85rem .35rem 1.2rem;border-bottom:1px solid var(--line)}
+.project-popup-bar h2{font-size:clamp(.94rem,2vw,1.15rem);line-height:1.25;letter-spacing:normal;margin:0;min-width:0}
+.project-popup-close{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font:1.55rem/1 system-ui,sans-serif}
+.project-popup-close:hover{border-color:var(--accent);color:var(--accent)}
+.project-popup-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.project-popup-frame{display:block;width:100%;height:100%;border:0;background:var(--panel)}
+@media(max-width:640px){.project-popup{width:calc(100% - .75rem);height:calc(100dvh - .75rem);border-radius:13px}.project-popup-bar{padding-inline:.7rem .45rem}}
