@@ -43,7 +43,22 @@
   const requested=new URLSearchParams(location.search).get('project');
   const key=Object.hasOwn(sites,requested)?requested:'lakehouse';
   const page=sites[key], viewport=$('viewport'), image=$('diagram'), diagrams=$('diagrams'), full=$('fullscreen');
-  try {document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark';} catch {}
+  const root=document.documentElement, themeButton=$('project-theme');
+  function applyTheme(value){
+    const light=value==='light', label=light?'Switch to dark mode':'Switch to light mode';
+    root.dataset.theme=light?'light':'dark';
+    themeButton.textContent=light?'☾':'☀';
+    themeButton.setAttribute('aria-label',label);
+    themeButton.title=label;
+  }
+  applyTheme(root.dataset.theme);
+  themeButton.addEventListener('click',()=>{
+    applyTheme(root.dataset.theme==='light'?'dark':'light');
+    try{localStorage.setItem('theme',root.dataset.theme);}catch{}
+  });
+  addEventListener('storage',event=>{
+    if(event.key==='theme')applyTheme(event.newValue);
+  });
   document.title=page.title+' | Satyam Prajapati';
   $('title').textContent=page.title; $('summary').textContent=page.summary; $('status').textContent=page.label;
   $('back').href='./#'+page.anchor;

@@ -5,13 +5,17 @@
 <meta name="robots" content="noindex">
 <title>Project details | Satyam Prajapati</title>
 <link rel="stylesheet" href="lakehouse-architecture.css">
-<link rel="stylesheet" href="project-details.css">
-<script src="project-details.js?v=2" defer></script>
+<link rel="stylesheet" href="project-details.css?v=3">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark';}catch{}</script>
+<script src="project-details.js?v=3" defer></script>
 </head>
 <body>
 <main id="viewer">
   <header>
-    <a class="back" id="back" href="./#projects">Back to Project Lab</a>
+    <div class="project-top">
+      <a class="back" id="back" href="./#projects">Back to Project Lab</a>
+      <button class="project-theme" id="project-theme" type="button" aria-label="Switch to light mode" title="Switch to light mode">☀</button>
+    </div>
     <p class="eyebrow" id="status">PROJECT LAB</p>
     <h1 id="title">Project details</h1>
     <p class="lede" id="summary"></p>
