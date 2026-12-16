@@ -135,14 +135,35 @@ html[data-theme=light] .hero-stage{
 .stage-hit[hidden]{display:none}
 .stage-hit-next{left:50%}.stage-hit:active{cursor:grabbing}
 .stage-hit:focus-visible{outline:2px solid var(--stage-accent);outline-offset:-3px}
-.stage-gesture-hint{color:var(--muted);font:.8rem/1.35 system-ui,sans-serif;margin:0}
+.stage-gesture-hint{
+  --neon-ink:#dbffff;
+  --neon-off:#a7bbc8;
+  --neon-tube:#8efaff;
+  --neon-halo:#28e6ffb3;
+  color:var(--neon-ink);
+  font:800 .78rem/1.35 system-ui,sans-serif;
+  letter-spacing:.07em;
+  margin:0 30px;
+  text-shadow:0 0 4px var(--neon-tube),0 0 11px var(--neon-halo),0 0 20px var(--neon-halo);
+  pointer-events:none;
+}
+html[data-theme=light] .stage-gesture-hint{
+  --neon-ink:#004d62;
+  --neon-off:#42596a;
+  --neon-tube:#0099b5;
+  --neon-halo:#10b9d978;
+}
 .stage-hint-touch{display:none}
 @media(pointer:coarse){.stage-hint-desktop{display:none}.stage-hint-touch{display:inline}}
 
 .stage-footer{justify-content:center;min-height:40px}
 .stage-footer .stage-controls{position:absolute;inset-inline-end:2px}
-.stage-gesture-hint{text-align:center;animation:stage-hint-pulse 2.4s ease-in-out 2}
-@keyframes stage-hint-pulse{0%,100%{opacity:1}50%{opacity:.52}}
-@media(prefers-reduced-motion:reduce){.stage-gesture-hint{animation:none}}
+.stage-gesture-hint{text-align:center}
+.hero-stage:not(.is-paused) .stage-gesture-hint{animation:stage-neon-blink 3s ease-in-out infinite}
+@keyframes stage-neon-blink{
+  0%,55%,100%{color:var(--neon-ink);text-shadow:0 0 4px var(--neon-tube),0 0 11px var(--neon-halo),0 0 20px var(--neon-halo)}
+  64%,83%{color:var(--neon-off);text-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){.hero-stage:not(.is-paused) .stage-gesture-hint{animation:none}}
 
 .stage-hint-touch{font-weight:750;letter-spacing:.09em}

@@ -1,11 +1,16 @@
 (() => {
-  const selector='.stats > div,.skill,.tech-tile,.project,.timeline > article,.writing-body,.blog,.contact,.pipe-shell,.pipe-node';
+  const selector='.stats > div,.skill,.tech-tile,.project,.timeline > article,.writing-body,.blog,.contact,.pipe-shell,.pipe-node,[data-stage-constellation]';
   const root=document.documentElement, reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const cards=new Map(), visible=new Set();
   let frameId=0,last=0;
   const palette={
     dark:{rgb:'138, 201, 244',line:.20,dot:.39},
     light:{rgb:'65, 120, 166',line:.15,dot:.30}
+  };
+
+  const stagePalette={
+    dark:{rgb:'138, 201, 244',line:.30,dot:.49},
+    light:{rgb:'65, 120, 166',line:.25,dot:.40}
   };
 
   function size(tile){
@@ -31,7 +36,7 @@
     size(tile);
     const {ctx,w,h,stars,limit}=tile;
     if(!stars)return;
-    const tone=palette[root.dataset.theme==='light'?'light':'dark'];
+    const tone=(tile.stage?stagePalette:palette)[root.dataset.theme==='light'?'light':'dark'];
     ctx.clearRect(0,0,w,h);
     for(const s of stars){
       s.x+=s.vx*dt;s.y+=s.vy*dt;
@@ -92,7 +97,7 @@
       canvas.setAttribute('aria-hidden','true');
       el.classList.add('has-tile-constellation');
       el.prepend(canvas);
-      cards.set(el,{canvas,ctx});
+      cards.set(el,{canvas,ctx,stage:el.hasAttribute('data-stage-constellation')});
       observer.observe(el);
     }
   }
