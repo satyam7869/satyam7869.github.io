@@ -1,0 +1,24 @@
+/* Shared corner guide on portfolio subpages. */
+body.has-corner-guide{padding-bottom:calc(110px + env(safe-area-inset-bottom));}
+.corner-guide{--corner-panel:var(--panel,#131f30);--corner-line:var(--line,var(--edge,#34465e));position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:flex-end;flex-direction:column;pointer-events:none}
+:root[data-theme=light] .corner-guide{--corner-panel:var(--panel,#fbfdff)}
+.corner-guide [hidden]{display:none!important}
+.corner-guide button,.corner-guide a{font:inherit;color:inherit}
+.corner-guide button{cursor:pointer}
+.corner-guide .corner-toggle{border:0;padding:0;background:none;position:relative;width:78px;height:106px;flex:none;pointer-events:auto}
+.corner-art{position:absolute;bottom:0;left:50%;width:112px;height:112px;transform:translateX(-50%) scaleX(-1);pointer-events:none;filter:drop-shadow(1px 3px 2px #0004);background:url("./assets/avatar-wave.png") 0 0 / 300% 200% no-repeat}
+.corner-art.fallback{background:url("./assets/avatar.png") center bottom / contain no-repeat}
+.corner-art.waving{animation:corner-wave 1.65s steps(1,end) both}
+@keyframes corner-wave{0%,100%{background-position:0% 0%}16%{background-position:50% 0%}32%{background-position:100% 0%}48%{background-position:0% 100%}64%{background-position:50% 100%}80%{background-position:100% 100%}}
+.corner-bubble{position:absolute;right:0;top:-23px;border:1px solid var(--corner-line);background:var(--corner-panel);color:var(--accent);border-radius:12px;padding:1px 7px;font-size:.75rem;font-weight:700;line-height:1.45;box-shadow:0 2px 8px #0003;pointer-events:none}
+.corner-panel{pointer-events:auto;position:relative;width:min(272px,calc(100vw - 32px));max-height:min(55dvh,410px);overflow:auto;margin-bottom:30px;padding:16px;background:var(--corner-panel);color:var(--text,inherit);border:1px solid var(--corner-line);border-radius:16px;box-shadow:0 8px 30px #0003;font-size:.875rem}
+.corner-panel>strong{display:block;margin-right:40px}
+.corner-panel p{margin:.3rem 0 .7rem;color:var(--muted);line-height:1.45}
+.corner-guide .corner-close{position:absolute;top:3px;right:4px;width:40px;height:40px;border:0;background:none;border-radius:7px;font-size:1.25rem}
+.corner-stages,.corner-links{display:flex;flex-wrap:wrap;gap:6px;margin:.55rem 0}
+.corner-stages button,.corner-links a,.corner-pause{padding:.35rem .55rem;min-height:38px;border:1px solid var(--corner-line);border-radius:7px;background:transparent;text-decoration:none}
+.corner-links a{display:inline-flex;align-items:center;color:var(--accent)}
+.corner-stages [aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.corner-guide :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:520px){body.has-corner-guide{padding-bottom:calc(88px + env(safe-area-inset-bottom))}.corner-guide{right:calc(8px + env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom))}.corner-guide .corner-toggle{width:60px;height:82px}.corner-art{width:88px;height:88px}.corner-bubble{top:-20px}.corner-panel{margin-bottom:26px}}
+@media(prefers-reduced-motion:reduce){.corner-art.waving{animation:none}}
