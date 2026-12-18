@@ -1,0 +1,31 @@
+/* Golden-ratio exploration. Keep full-width stacking and equal-priority cards responsive. */
+.hero.future-hero .hero-copy{min-width:0;max-width:100%}
+.future-hero h1{max-width:100%;letter-spacing:-.045em;line-height:1.08;overflow:visible;margin:21px 0 13px}
+.future-hero h1 .hero-prefix,.future-hero h1 .gradient{display:block;max-width:100%;overflow:visible;overflow-wrap:normal;word-break:normal}
+.future-hero h1 .gradient{padding-inline-end:.1em;padding-bottom:.075em;margin-bottom:-.075em}
+@media(min-width:851px){
+  .hero.future-hero{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:clamp(34px,4.8vw,55px);padding-bottom:55px}
+  .future-hero .hero-stage-visual{max-width:100%;width:100%;margin:0}
+  .future-hero .intro{max-width:55ch}
+  .about-grid{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:34px}
+  .section{padding-top:89px}
+  .section-head{margin-bottom:34px}
+}
+@media(min-width:621px){
+  .etl-feature{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:21px;padding:clamp(21px,3.3vw,34px)}
+}
+@media(max-width:850px){
+  .hero.future-hero{grid-template-columns:minmax(0,1fr)}
+  .future-hero h1{margin:21px 0 13px}
+}
+@media(max-width:530px){.future-hero h1{font-size:clamp(2.2rem,8.75vw,3.1rem);line-height:1.1}}
+
+/* The gradient background must include glyph overhang on tightly kerned headings. */
+.section-head .gradient,.contact h2 .gradient{
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+  padding-inline-start:.035em;
+  padding-inline-end:.12em;
+  margin-inline-start:-.035em;
+  padding-block:.05em;
+}
