@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Batch vs Stream Processing | Satyam’s Data Lab</title>
+<meta name="description" content="Day 3: replay restaurant orders to see the difference between batch and stream processing.">
+<link rel="icon" href="assets/mini-satyam-favicon.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch{}</script>
+<link rel="stylesheet" href="style-portfolio-v9.css?v=21"><link rel="stylesheet" href="corner-guide.css?v=1"><link rel="stylesheet" href="learning.css?v=2"><link rel="stylesheet" href="day-03.css?v=1">
+<script src="corner-guide.js?v=1" defer></script><script src="day-03.js?v=1" defer></script></head>
+<body><header class="learn-top"><a href="challenge.html">‹ Challenge</a><span>MINI SATYAM’S DATA LAB</span><button id="theme" aria-label="Switch theme" title="Toggle light or dark mode">☀</button></header>
+<main class="learn-wrap" id="day-03">
+<div class="series-line"><span>21 DAYS OF DATA ENGINEERING</span><span>DAY 03 / 21</span></div>
+<div class="series-progress" role="progressbar" aria-label="Series progress" aria-valuenow="3" aria-valuemin="0" aria-valuemax="21"><i style="width:14.2857%"></i></div>
+<div class="intro"><div><p class="tag">FOUNDATIONS</p><h1>Batch vs Stream Processing</h1><p class="lead">Same orders. Same final total. Different times to see it.</p></div><img src="assets/journey-feed.webp" width="200" height="210" alt="Mini Satyam at the processing station"></div>
+<section class="lesson"><div class="section-label">01 · UNDERSTAND</div><h2>Two restaurants, two ways to handle orders</h2><p>One kitchen collects tickets and works through them together. The other starts on new tickets as they arrive.</p>
+<div class="lab-grid"><article class="lab-panel"><strong>Batch processing</strong><p>Process a finite group of records together. A batch might run every five minutes, overnight, or when a file arrives.</p></article><article class="lab-panel"><strong>Stream processing</strong><p>Keep processing an ongoing flow of events so results stay fresh. A streaming engine can process individual events or small groups called micro-batches.</p></article></div>
+</section>
+<a class="lesson lab-link" id="original-post" href="https://www.linkedin.com/posts/satyamprajapati_21daysofdataengineering-dataengineering-activity-7540257206751989760-e-v9" target="_blank" rel="noopener noreferrer"><strong>Watch the original Day 3 LinkedIn video</strong></a>
+<section class="lesson" aria-labelledby="lab-title"><div class="section-label">02 · TRY IT YOURSELF</div><h2 id="lab-title">Run the lunch-order dashboard</h2><p>Two dashboards get the same order feed. Advance the clock and see how much each knows. In this simulation, the batch runs at 12:05 and the stream updates on each new event.</p>
+<div class="lab-feed"><div><div class="stage-meta">SIMULATED CLOCK</div><strong id="clock">11:59</strong></div><p id="event">The lunch feed is ready. No orders have arrived yet.</p></div>
+<div class="lab-grid" aria-live="polite" aria-atomic="true"><article class="lab-panel lab-stat"><strong>Five-minute batch</strong><b id="batch-total">₹0</b><small id="batch-info">Waiting for the 12:05 run</small></article><article class="lab-panel lab-stat"><strong>Order stream</strong><b id="stream-total">₹0</b><small id="stream-info">Listening for new orders</small></article></div>
+<div class="stage-actions"><button id="reset" type="button" class="secondary">Restart</button><button id="next" type="button" class="primary">Send next event</button></div>
+<p class="feedback" id="takeaway" hidden>Both dashboards end at ₹710. The stream gets there sooner; the batch catches up at 12:05. Both use the same order IDs to avoid counting a retry twice.</p>
+</section>
+<section class="lesson"><div class="section-label">03 · THINK LIKE AN ENGINEER</div><h2>What would you choose?</h2><p>The kitchen needs to see new orders within seconds. The owner only needs a sales report at closing. Which setup fits?</p>
+<div class="answers" aria-label="Choose an answer"><button type="button" data-correct="no">Batch the kitchen view and stream the closing report.</button><button type="button" data-correct="yes">Stream the kitchen view and batch the closing report.</button></div><p class="feedback" id="quiz-feedback" aria-live="polite" hidden></p></section>
+<section class="lesson"><div class="section-label">04 · INTERVIEW READY</div><h2>Say it in one sentence</h2><p>Batch processes a bounded set of data; streaming keeps processing incoming events when the business needs fresher results.</p><p>Choose based on how late a result can be, not on which tool sounds faster. See <a class="lab-source" href="https://spark.apache.org/docs/latest/streaming/index.html">Apache Spark’s Structured Streaming overview</a> for a real example of micro-batching.</p></section>
+<section class="lesson discussion"><div class="section-label">05 · JOIN THE CONVERSATION</div><h2>How fresh is fresh enough?</h2><p>For a restaurant chain with 100 kitchens, which metrics need updates within seconds and which could wait until closing?</p><a class="linkedin" id="discussion-post" href="https://www.linkedin.com/posts/satyamprajapati_21daysofdataengineering-dataengineering-activity-7540257206751989760-e-v9" target="_blank" rel="noopener noreferrer"><span class="li" aria-hidden="true">in</span> Discuss on LinkedIn</a></section>
+<footer><a href="challenge.html">Back to challenge</a><span>Illustrative data · Day 3 of 21</span></footer></main><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "95d57c0f8c2d4675906023997e78d437"}'></script><!-- End Cloudflare Web Analytics --></body></html>
