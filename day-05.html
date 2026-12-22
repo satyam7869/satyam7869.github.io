@@ -6,13 +6,34 @@
 <link rel="icon" href="assets/mini-satyam-favicon.png">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch{}</script>
 <link rel="stylesheet" href="style-portfolio-v9.css?v=21"><link rel="stylesheet" href="corner-guide.css?v=1"><link rel="stylesheet" href="learning.css?v=2">
-<script src="corner-guide.js?v=1" defer></script></head>
+<script src="corner-guide.js?v=1" defer></script><style>
+#day-05{box-sizing:border-box;display:block;overflow-wrap:break-word}
+#day-05 .intro{grid-template-columns:minmax(0,1fr) minmax(90px,180px);gap:16px}
+#day-05 .intro h1{font-size:clamp(1.85rem,5vw,3.4rem);line-height:1.13;letter-spacing:-.035em;color:var(--text)}
+#day-05 .intro img{max-width:100%;height:auto;max-height:210px}
+#day-05 .lesson{box-sizing:border-box;margin:0 0 18px;padding:clamp(16px,3vw,26px)}
+#day-05 .lesson h2{font-size:clamp(1.25rem,3.4vw,1.7rem);line-height:1.3;margin:8px 0 12px}
+#day-05 .lesson p{font-size:15px;line-height:1.65;margin:8px 0 0}
+#day-05 .medal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+#day-05 .medal-grid article{min-width:0;padding:16px;border:1px solid var(--line);border-inline-start:4px solid var(--metal);border-radius:14px;background:var(--bg)}
+#day-05 .medal-grid h3{font-size:1.1rem;line-height:1.35;margin:0 0 8px;color:var(--text);display:flex;align-items:center;gap:8px}
+#day-05 .medal-grid p{margin:0;font-size:14px}
+#day-05 .bronze-card{--metal:#b87333}#day-05 .silver-card{--metal:#8b9bac}#day-05 .gold-card{--metal:#d4a72c}
+#day-05 a.lesson.lab-link{display:flex;position:static;align-items:center;justify-content:space-between;width:100%;min-height:48px;line-height:1.45;font-size:15px;text-decoration:none;gap:12px;transform:none}
+#day-05 a.lesson.lab-link::after{content:'↗';flex:none;color:var(--accent)}
+#day-05 #result{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin:16px 0;line-height:1.6;font-size:15px;min-height:80px}
+#day-05 #result p{margin:0}
+#day-05 .stage-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#day-05 .stage-actions button{padding:11px 5px;min-width:0;font-size:14px;min-height:44px}
+#day-05 details{margin-top:14px}#day-05 footer{flex-wrap:wrap;line-height:1.5}
+@media(max-width:590px){#day-05 .intro{grid-template-columns:minmax(0,1fr) 90px;gap:8px}#day-05 .intro h1{font-size:clamp(1.65rem,6.5vw,2rem)}#day-05 .lead{font-size:15px}#day-05 .medal-grid{grid-template-columns:1fr;gap:10px}#day-05 .medal-grid article{padding:13px}#day-05 .series-line{letter-spacing:.04em;font-size:10px}#day-05 .section-label{font-size:.72rem}#day-05 footer{flex-direction:column}}
+</style></head>
 <body><header class="learn-top"><a href="challenge.html">‹ Challenge</a><span>MINI SATYAM’S DATA LAB</span><button id="theme" type="button" aria-label="Switch to light mode">☀</button></header>
 <main class="learn-wrap" id="day-05">
 <div class="series-line"><span>21 DAYS OF DATA ENGINEERING</span><span>DAY 05 / 21</span></div>
 <div class="series-progress" role="progressbar" aria-label="Series progress" aria-valuenow="5" aria-valuemin="0" aria-valuemax="21"><i style="width:23.8095%"></i></div>
 <div class="intro"><div><p class="tag">FOUNDATIONS</p><h1>Medallion Architecture</h1><p class="lead">From raw orders to trusted business insights.</p></div><img src="assets/journey-carry.webp" width="190" height="220" alt="Mini Satyam carrying raw data"></div>
-<section class="lesson"><div class="section-label">01 · UNDERSTAND</div><h2>The data refinery</h2><p>Like a refinery, a medallion architecture progressively improves data quality.</p><article><h3>🥉 Bronze</h3><p>Preserve incoming raw records for traceability and reprocessing.</p></article><article><h3>🥈 Silver</h3><p>Validate, standardize and deduplicate records; quarantine invalid data.</p></article><article><h3>🥇 Gold</h3><p>Build business-ready datasets, such as daily revenue aggregates.</p></article></section>
+<section class="lesson"><div class="section-label">01 · UNDERSTAND</div><h2>The data refinery</h2><p>Like a refinery, a medallion architecture progressively improves data quality.</p><div class="medal-grid"><article class="bronze-card"><h3>🥉 Bronze</h3><p>Preserve incoming raw records for traceability and reprocessing.</p></article><article class="silver-card"><h3>🥈 Silver</h3><p>Validate, standardize and deduplicate records; quarantine invalid data.</p></article><article class="gold-card"><h3>🥇 Gold</h3><p>Build business-ready datasets, such as daily revenue aggregates.</p></article></div></section>
 <a class="lesson lab-link" href="https://www.linkedin.com/posts/satyamprajapati_21daysofdataengineering-dataengineering-medallionarchitecture-ugcPost-7540799462206554112-ycJ6/" target="_blank" rel="noopener noreferrer"><strong>Watch the original Day 5 LinkedIn video</strong></a>
 <section class="lesson"><div class="section-label">02 · TRY IT YOURSELF</div><h2>Refine the orders</h2><p>Four incoming records include a duplicate and an invalid amount.</p><div id="result" role="status"><p>O-101 ₹400 · O-102 ₹250 · O-101 ₹400 · O-103 −₹50</p></div><div class="stage-actions"><button class="secondary" id="bronze">Bronze</button><button class="secondary" id="silver">Silver</button><button class="primary" id="gold">Gold</button></div></section>
 <section class="lesson"><div class="section-label">03 · THINK LIKE AN ENGINEER</div><h2>Where should duplicates be resolved?</h2><details><summary>Reveal answer</summary><p>Typically Silver, using a business key and deterministic deduplication rules while retaining the original Bronze records.</p></details></section>
