@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Quality | Satyam’s Data Lab</title>
+<meta name="description" content="Day 6: investigate data quality and validate orders.">
+<link rel="icon" href="assets/mini-satyam-favicon.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch{}</script>
+<link rel="stylesheet" href="style-portfolio-v9.css?v=21"><link rel="stylesheet" href="corner-guide.css?v=1"><link rel="stylesheet" href="learning.css?v=2">
+<script src="corner-guide.js?v=1" defer></script><style>
+#day-06{box-sizing:border-box;display:block;overflow-wrap:break-word}
+#day-06 .intro{grid-template-columns:minmax(0,1fr) minmax(90px,180px);gap:16px}
+#day-06 .intro h1{font-size:clamp(1.85rem,5vw,3.4rem);line-height:1.13;letter-spacing:-.035em;color:var(--text)}
+#day-06 .intro img{max-width:100%;height:auto;max-height:210px}
+#day-06 .lesson{box-sizing:border-box;margin:0 0 18px;padding:clamp(16px,3vw,26px)}
+#day-06 .lesson h2{font-size:clamp(1.25rem,3.4vw,1.7rem);line-height:1.3;margin:8px 0 12px}
+#day-06 .lesson p{font-size:15px;line-height:1.65;margin:8px 0 0}
+#day-06 .medal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+#day-06 .medal-grid article{min-width:0;padding:16px;border:1px solid var(--line);border-inline-start:4px solid var(--metal);border-radius:14px;background:var(--bg)}
+#day-06 .medal-grid h3{font-size:1.1rem;line-height:1.35;margin:0 0 8px;color:var(--text);display:flex;align-items:center;gap:8px}
+#day-06 .medal-grid p{margin:0;font-size:14px}
+#day-06 .bronze-card{--metal:#b87333}#day-06 .silver-card{--metal:#8b9bac}#day-06 .gold-card{--metal:#d4a72c}
+#day-06 a.lesson.lab-link{display:flex;position:static;align-items:center;justify-content:space-between;width:100%;min-height:48px;line-height:1.45;font-size:15px;text-decoration:none;gap:12px;transform:none}
+#day-06 a.lesson.lab-link::after{content:'↗';flex:none;color:var(--accent)}
+#day-06 #result{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin:16px 0;line-height:1.6;font-size:15px;min-height:80px}
+#day-06 #result p{margin:0}
+#day-06 .stage-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#day-06 .stage-actions button{padding:11px 5px;min-width:0;font-size:14px;min-height:44px}
+#day-06 details{margin-top:14px}#day-06 footer{flex-wrap:wrap;line-height:1.5}
+@media(max-width:590px){#day-06 .intro{grid-template-columns:minmax(0,1fr) 90px;gap:8px}#day-06 .intro h1{font-size:clamp(1.65rem,6.5vw,2rem)}#day-06 .lead{font-size:15px}#day-06 .medal-grid{grid-template-columns:1fr;gap:10px}#day-06 .medal-grid article{padding:13px}#day-06 .series-line{letter-spacing:.04em;font-size:10px}#day-06 .section-label{font-size:.72rem}#day-06 footer{flex-direction:column}}
+</style></head>
+<body><header class="learn-top"><a href="challenge.html">‹ Challenge</a><span>MINI SATYAM’S DATA LAB</span><button id="theme" type="button" aria-label="Switch to light mode">☀</button></header>
+<main class="learn-wrap" id="day-06">
+<div class="series-line"><span>21 DAYS OF DATA ENGINEERING</span><span>DAY 06 / 21</span></div>
+<div class="series-progress" role="progressbar" aria-label="Series progress" aria-valuenow="6" aria-valuemin="0" aria-valuemax="21"><i style="width:28.5714%"></i></div>
+<div class="intro"><div><p class="tag">FOUNDATIONS · DATA DETECTIVE</p><h1>Data Quality</h1><p class="lead">A successful pipeline can still produce misleading results. Investigate the revenue mystery.</p></div><img src="assets/journey-detective.svg" width="190" height="220" alt="Mini Satyam investigating data with a magnifying glass"></div>
+<section class="lesson"><div class="section-label">01 · UNDERSTAND</div><h2>Six dimensions of trustworthy data</h2><div class="medal-grid"><article style="--metal:#38bdf8"><h3>Accuracy</h3><p>Does the amount match the actual transaction?</p></article><article style="--metal:#38bdf8"><h3>Completeness</h3><p>Are required fields present?</p></article><article style="--metal:#38bdf8"><h3>Consistency</h3><p>Do systems agree on the same order?</p></article><article style="--metal:#38bdf8"><h3>Uniqueness</h3><p>Is each order recorded once?</p></article><article style="--metal:#38bdf8"><h3>Validity</h3><p>Does the amount satisfy business rules?</p></article><article style="--metal:#38bdf8"><h3>Timeliness</h3><p>Is the data available by the reporting deadline?</p></article></div></section>
+<a class="lesson lab-link" href="https://www.linkedin.com/posts/satyamprajapati_data-quality-ugcPost-7541155241052811264-QsSl/" target="_blank" rel="noopener noreferrer"><strong>Read the original Day 6 LinkedIn carousel</strong></a>
+<section class="lesson"><div class="section-label">02 · TRY IT YOURSELF</div><h2>Investigate the revenue mystery</h2><p>Raw orders: O-101 ₹400, O-102 ₹250, O-101 ₹400, O-103 −₹50. Assume unique order IDs and nonnegative sales amounts; refunds are handled separately.</p><div id="result" role="status">Raw reported total: ₹1,000.</div><div class="stage-actions"><button class="secondary" id="bronze">Raw data</button><button class="secondary" id="silver">Validate</button><button class="primary" id="gold">Trusted total</button></div></section>
+<section class="lesson"><div class="section-label">03 · THINK LIKE AN ENGINEER</div><h2>Can a valid record still be inaccurate?</h2><details><summary>Reveal answer</summary><p>Yes. A positive amount can satisfy format and range rules while differing from the actual payment. Reconcile against an authoritative source. Preserve raw data and quarantine invalid records for investigation.</p></details></section>
+<section class="lesson"><div class="section-label">04 · INTERVIEW TAKEAWAY</div><h2>Say it in one breath</h2><p>Data quality is the degree to which data is fit for its intended purpose, measured through accuracy, completeness, consistency, uniqueness, validity and timeliness.</p><a class="lab-link" href="https://www.linkedin.com/posts/satyamprajapati_data-quality-ugcPost-7541155241052811264-QsSl/" target="_blank" rel="noopener noreferrer"><strong>Discuss Day 6 on LinkedIn</strong></a></section><footer><a href="challenge.html">Back to the 21 Days Challenge</a><a href="day-05.html">Previous: Medallion Architecture</a></footer></main><script>(()=>{const b=document.getElementById('theme');function update(){const light=document.documentElement.dataset.theme==='light';b.textContent=light?'☾':'☀';b.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode')}b.onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('theme',document.documentElement.dataset.theme)}catch{}update()};update();const messages={bronze:'4 raw records · reported total ₹1,000',silver:'Duplicate O-101 removed; O-103 quarantined under the nonnegative sales rule. Two valid unique orders remain.',gold:'Trusted sales total ₹650 · 2 valid unique orders'};for(const id of Object.keys(messages))document.getElementById(id).onclick=()=>document.getElementById('result').textContent=messages[id]})();</script><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "95d57c0f8c2d4675906023997e78d437"}'></script></body></html>
