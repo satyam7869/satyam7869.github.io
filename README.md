@@ -44,3 +44,6 @@ assets/                Images and diagrams, grouped by feature
 ```
 
 `index.html` is the only HTML file at the repository root. The twelve legacy URLs are generated from `redirects/` using explicit Jekyll permalinks. Add new lessons only under the appropriate `challenge/day-NN/` folder; use canonical folder URLs for future links. Do not create root-level lesson HTML files or restore `.nojekyll`, which would disable compatibility URL generation.
+
+## Interactive learning and measurement
+The Data Lab uses a locally bundled SQL.js SQLite runtime with sample data and four verified exercises. Weekly scenarios rotate automatically; learner progress and drafts are held on the visitor’s device. The public site preserves Cloudflare Web Analytics and collects privacy-friendly browser-local event counts. Centralized engagement ingestion requires a separately secured production endpoint; owner analytics dashboards are not published here.

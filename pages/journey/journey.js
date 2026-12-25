@@ -84,7 +84,7 @@
     story.classList.remove('enter'); void story.offsetWidth; story.classList.add('enter');
     if(moveFocus) $('title').focus({preventScroll:index!==0});
   }
-  function advance(){busy=false; index++; draw(true);}
+  function advance(){busy=false; index++; draw(true);if(index===4)window.portfolioEngagement?.record("demo_complete","etl-story");}
   function doWork(){
     const [task,tools] = workSteps[index];
     busy=true; next.disabled=back.disabled=true; next.textContent='Mini Satyam is working…';

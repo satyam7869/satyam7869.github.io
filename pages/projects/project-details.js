@@ -16,7 +16,7 @@
     'dirty-cafe':{
       title:'Dirty Café Data Cleaning', label:'DATA QUALITY CASE STUDY', anchor:'dirty-cafe',
       summary:'A cleaning exercise on messy café sales data, focused on making the rules visible and the output trustworthy.',
-      stack:['Python','PySpark','Data profiling','Data quality'],
+      stack:['Python','Pandas','Data profiling','Data quality'],
       brief:[
         ['Problem','The source contains inconsistent labels, missing values, invalid quantities or prices, and repeated records. Those issues can distort sales totals.'],
         ['What I built','Profiled types, missing values and suspect records. Standardized text, represented missing labels consistently, filtered invalid numeric rows, and checked for exact duplicates.'],
@@ -40,7 +40,7 @@
     }
   };
   const $=id=>document.getElementById(id);
-  const requested=new URLSearchParams(location.search).get('project');
+  const requested=document.body.dataset.project||new URLSearchParams(location.search).get('project');
   const key=Object.hasOwn(sites,requested)?requested:'lakehouse';
   const page=sites[key], viewport=$('viewport'), image=$('diagram'), diagrams=$('diagrams'), full=$('fullscreen');
   const root=document.documentElement, themeButton=$('project-theme');
@@ -67,6 +67,7 @@
   for(const [title,body] of page.brief){
     const a=create('article');a.append(create('h2',title),create('p',body));$('brief').append(a);
   }
+  if(key==='sales-etl')$('brief').insertAdjacentHTML('beforeend',"<div class=\"evidence\"><h2>Repository evidence</h2><p>Audit of committed CSV files at commit <a href=\"https://github.com/satyam7869/Ecommerce-ETL-Project/tree/8247a58\" target=\"_blank\" rel=\"noopener\">8247a58</a>. Counts exclude headers; duplicate counts compare complete CSV rows. These are checks of saved artifacts, not a fresh Spark benchmark.</p><div class=\"table-scroll\"><table><thead><tr><th>Dataset</th><th>Raw rows</th><th>Raw exact duplicates</th><th>Dirty rows</th><th>Dirty exact duplicates</th></tr></thead><tbody><tr><td>Customers</td><td>99,441</td><td>0</td><td>99,451</td><td>10</td></tr><tr><td>Orders</td><td>99,441</td><td>0</td><td>99,451</td><td>10</td></tr><tr><td>Payments</td><td>103,886</td><td>0</td><td>103,896</td><td>10</td></tr></tbody></table></div><p><b>Saved output:</b> 103,887 rows in the committed joined CSV and 103,887 in the transformed CSV. The saved analytical revenue output is 16,008,872.12 (source currency, not independently reconciled).</p><p><b>Validation note:</b> the current cleaning runner writes only the final configured dataset because cleaning and writing are outside its loop. A complete clean rerun and revenue reconciliation remain to be verified; see the repository for code.</p><details><summary>How to reproduce</summary><p>Clone the repository, install its dependencies, review the cleaning-loop issue, and run the documented stages:</p><pre>git clone https://github.com/satyam7869/Ecommerce-ETL-Project.git\ncd Ecommerce-ETL-Project\npython -m venv .venv\n# Activate the environment\npip install -r requirements.txt\npython -m src.transformation.run_dirty_data\npython -m src.transformation.run_cleaning\npython -m src.transformation.join_data\npython -m src.transformation.customer_order_transformation\npython -m src.transformation.customer_order_payments_analytics</pre></details></div>");
   for(const tool of page.stack)$('stack').append(create('li',tool));
   let zoom=100;
   const setZoom=n=>{

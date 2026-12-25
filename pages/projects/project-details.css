@@ -16,3 +16,5 @@
 .project-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .project-theme{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:1px solid var(--line);border-radius:.75rem;background:var(--panel);color:var(--accent);padding:0;font:1.25rem/1 system-ui,sans-serif}
 .project-theme:hover{border-color:var(--accent)}
+
+.evidence{grid-column:1/-1;min-width:0;padding:20px;border:1px solid var(--line,#344155);border-radius:16px}.evidence p{line-height:1.65}.table-scroll{overflow:auto}.evidence table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}.evidence td,.evidence th{padding:10px;border-bottom:1px solid var(--line,#344155);white-space:nowrap}.evidence pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;padding:12px;background:var(--panel,#182231);border-radius:6px}.evidence summary{cursor:pointer;color:var(--accent,#58c8de)}

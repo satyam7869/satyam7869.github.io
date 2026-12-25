@@ -210,8 +210,9 @@ for(const [name,issuer,when,category,image,verify,linkState] of entries){
  }else card.append(div('p','credential-media','Certificate image not available'));
  meta.append(div('span','credential-tag',category),div('h3','',name),div('p','',[issuer,when].filter(Boolean).join(' · ')));
  if(verify){const link=div('a','credential-verify',linkState==='verified'?'Verify credential':'Issuer link (from certificate)');link.href=verify;link.target='_blank';link.rel='noopener noreferrer';meta.append(link);}
- card.append(meta);gallery.append(card);
+ card.dataset.category=category;card.append(meta);gallery.append(card);
 }
+const filter=$('credential-filter');for(const c of [...new Set(entries.map(x=>x[3]))].sort()){const op=div('option','',c);op.value=c;filter.append(op)}filter.addEventListener('change',()=>{let count=0;for(const card of gallery.children){card.hidden=filter.value!=='all'&&card.dataset.category!==filter.value;if(!card.hidden)count++}$('credential-count').textContent=count+' credential'+(count===1?'':'s')});
 const b=$('theme'),root=document.documentElement;
 function sync(){const light=root.dataset.theme==='light';b.textContent=light?'☾':'☀';b.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');}
 b.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('theme',root.dataset.theme)}catch{}sync();});sync();
