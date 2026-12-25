@@ -36,7 +36,7 @@ function renderProjects(f="all"){
   document.querySelector("#projectGrid").innerHTML=projects.filter(p=>f==="all"||p.state===f).map(p=>
     '<article class="project"'+(p.id?' id="'+p.id+'"':'')+'><span class="status '+p.state+'">'+p.state[0].toUpperCase()+p.state.slice(1)+'</span><h3>'+p.name+'</h3><p>'+p.desc+'</p><div class="architecture">'+p.flow.map(t=>'<b>'+t+'</b>').join(" · ")+'</div><div class="tags">'+p.stack.map(t=>'<span class="tag">'+t+'</span>').join("")+'</div>'+
     (p.projectPage
-      ? '<a class="project-page-link" href="project-details.html?project='+p.projectPage+'" aria-label="Project details: '+p.name+'">Project details</a>'
+      ? '<a class="project-page-link" href="pages/projects/?project='+p.projectPage+'" aria-label="Project details: '+p.name+'">Project details</a>'
       : '<details><summary>Project details</summary><p>'+p.detail+'</p></details>')+
     '</article>'
   ).join("");
@@ -63,7 +63,7 @@ setInterval(()=>{if(panel.hidden)wave()},14000);
 const waveImage=new Image();
 waveImage.onload=()=>mascot.classList.add("sprite-ready");
 waveImage.onerror=()=>mascot.classList.remove("sprite-ready");
-waveImage.src="assets/avatar-wave.png";
+waveImage.src="assets/mascot/avatar-wave.png";
 
 // Connect popover: click toggle, outside click, Escape and selection dismiss it.
 const connectToggle=document.querySelector("#connectToggle");

@@ -76,6 +76,7 @@
     $('out').disabled=zoom===100;$('in').disabled=zoom===500;
     if(zoom===100)viewport.scrollTo(0,0);
   };
+  for(const id of ['overview','hld','lld']) $(id+'-link').href=location.pathname+location.search+'#'+id;
   const show=()=>{
     const section=['#hld','#lld'].includes(location.hash)?location.hash.slice(1):'overview';
     const isDiagram=section!=='overview';

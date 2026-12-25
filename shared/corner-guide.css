@@ -6,8 +6,8 @@ body.has-corner-guide{padding-bottom:calc(110px + env(safe-area-inset-bottom));}
 .corner-guide button,.corner-guide a{font:inherit;color:inherit}
 .corner-guide button{cursor:pointer}
 .corner-guide .corner-toggle{border:0;padding:0;background:none;position:relative;width:78px;height:106px;flex:none;pointer-events:auto}
-.corner-art{position:absolute;bottom:0;left:50%;width:112px;height:112px;transform:translateX(-50%) scaleX(-1);pointer-events:none;filter:drop-shadow(1px 3px 2px #0004);background:url("./assets/avatar-wave.png") 0 0 / 300% 200% no-repeat}
-.corner-art.fallback{background:url("./assets/avatar.png") center bottom / contain no-repeat}
+.corner-art{position:absolute;bottom:0;left:50%;width:112px;height:112px;transform:translateX(-50%) scaleX(-1);pointer-events:none;filter:drop-shadow(1px 3px 2px #0004);background:url("../assets/mascot/avatar-wave.png") 0 0 / 300% 200% no-repeat}
+.corner-art.fallback{background:url("../assets/mascot/avatar.png") center bottom / contain no-repeat}
 .corner-art.waving{animation:corner-wave 1.65s steps(1,end) both}
 @keyframes corner-wave{0%,100%{background-position:0% 0%}16%{background-position:50% 0%}32%{background-position:100% 0%}48%{background-position:0% 100%}64%{background-position:50% 100%}80%{background-position:100% 100%}}
 .corner-bubble{position:absolute;right:0;top:-23px;border:1px solid var(--corner-line);background:var(--corner-panel);color:var(--accent);border-radius:12px;padding:1px 7px;font-size:.75rem;font-weight:700;line-height:1.45;box-shadow:0 2px 8px #0003;pointer-events:none}

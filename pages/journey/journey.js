@@ -7,7 +7,7 @@
   const format = amount => currency.format(amount);
   const sum = rows => rows.reduce((total,row)=>total+row.amount,0);
   const noMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const path = pose => 'assets/journey-'+pose+'.webp';
+  const path = pose => 'assets/journey/journey-'+pose+'.webp';
   const poses = ['carry','feed','silver','gold','toss'];
   for (const pose of poses.slice(1)) { const img = new Image(); img.src = path(pose); }
 

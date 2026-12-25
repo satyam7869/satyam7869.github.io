@@ -59,7 +59,7 @@ footer{color:var(--muted);font-size:.875rem;padding:12px 0 20px}
 @media(prefers-reduced-motion:reduce){.extracting .source-flow i::before{animation:none}}
 .working-pose,#bubbles{display:none}
 .working .character>img{visibility:hidden}
-.working .working-pose{display:block;position:absolute;inset:auto 0 0;margin-inline:auto;width:min(100%,230px);height:100%;background:url("assets/stage-coding-motion.webp") 0 50% / 500% 100% no-repeat;animation:typing-beat .36s steps(1,end) infinite;filter:drop-shadow(0 0 12px #75dcf440)}
+.working .working-pose{display:block;position:absolute;inset:auto 0 0;margin-inline:auto;width:min(100%,230px);height:100%;background:url("../../assets/hero/stage-coding-motion.webp") 0 50% / 500% 100% no-repeat;animation:typing-beat .36s steps(1,end) infinite;filter:drop-shadow(0 0 12px #75dcf440)}
 @keyframes typing-beat{0%,100%{background-position-x:0%}50%{background-position-x:25%}}
 .working .example{visibility:hidden}
 .work-note{grid-column:2;grid-row:1;display:grid;gap:6px;align-self:center;z-index:2;background:#182d40;border:1px solid #456479;border-radius:13px;padding:11px 13px;line-height:1.25}

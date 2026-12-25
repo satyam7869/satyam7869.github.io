@@ -3,15 +3,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Batch vs Stream Processing | Satyam’s Data Lab</title>
 <meta name="description" content="Day 3: replay restaurant orders to see the difference between batch and stream processing.">
-<link rel="icon" href="assets/mini-satyam-favicon.png">
+<link rel="icon" href="assets/branding/mini-satyam-favicon.png">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch{}</script>
-<link rel="stylesheet" href="style-portfolio-v9.css?v=21"><link rel="stylesheet" href="corner-guide.css?v=1"><link rel="stylesheet" href="learning.css?v=2"><link rel="stylesheet" href="challenge/day-03/day-03.css?v=1">
-<script src="corner-guide.js?v=1" defer></script><script src="challenge/day-03/day-03.js?v=1" defer></script><link rel="stylesheet" href="challenge/shared/lesson-standard.css?v=1"></head>
+<link rel="stylesheet" href="shared/style-portfolio-v9.css?v=21"><link rel="stylesheet" href="shared/corner-guide.css?v=1"><link rel="stylesheet" href="shared/learning.css?v=2"><link rel="stylesheet" href="challenge/day-03/day-03.css?v=1">
+<script src="shared/corner-guide.js?v=1" defer></script><script src="challenge/day-03/day-03.js?v=1" defer></script><link rel="stylesheet" href="challenge/shared/lesson-standard.css?v=1"></head>
 <body><header class="learn-top"><a href="challenge/">‹ Challenge</a><span>MINI SATYAM’S DATA LAB</span><button id="theme" aria-label="Switch theme" title="Toggle light or dark mode">☀</button></header>
 <main class="learn-wrap" id="day-03">
 <div class="series-line"><span>21 DAYS OF DATA ENGINEERING</span><span>DAY 03 / 21</span></div>
 <div class="series-progress" role="progressbar" aria-label="Series progress" aria-valuenow="3" aria-valuemin="0" aria-valuemax="21"><i style="width:14.2857%"></i></div>
-<div class="intro"><div><p class="tag">FOUNDATIONS</p><h1>Batch vs Stream Processing</h1><p class="lead">Same orders. Same final total. Different times to see it.</p></div><img src="assets/journey-feed.webp" width="200" height="210" alt="Mini Satyam at the processing station"></div>
+<div class="intro"><div><p class="tag">FOUNDATIONS</p><h1>Batch vs Stream Processing</h1><p class="lead">Same orders. Same final total. Different times to see it.</p></div><img src="assets/journey/journey-feed.webp" width="200" height="210" alt="Mini Satyam at the processing station"></div>
 <section class="lesson"><div class="section-label">01 · UNDERSTAND</div><h2>Two restaurants, two ways to handle orders</h2><p>One kitchen collects tickets and works through them together. The other starts on new tickets as they arrive.</p>
 <div class="lab-grid"><article class="lab-panel"><strong>Batch processing</strong><p>Process a finite group of records together. A batch might run every five minutes, overnight, or when a file arrives.</p></article><article class="lab-panel"><strong>Stream processing</strong><p>Keep processing an ongoing flow of events so results stay fresh. A streaming engine can process individual events or small groups called micro-batches.</p></article></div>
 </section>

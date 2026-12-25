@@ -63,7 +63,7 @@
   }));
   const sprite=new Image();
   sprite.onerror=()=>art.classList.add('fallback');
-  sprite.src='./assets/avatar-wave.png';
+  sprite.src='./assets/mascot/avatar-wave.png';
   toggle.addEventListener('click',()=>open(panel.hidden));
   close.addEventListener('click',()=>open(false,true));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)open(false,true);});

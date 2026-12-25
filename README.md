@@ -20,10 +20,26 @@ I build data pipelines that turn messy source data into reliable reporting. At I
 
 The portfolio is built with HTML, CSS, and vanilla JavaScript and hosted on GitHub Pages. The on-page pipeline is an interactive menu: follow **Ingest → Process → Transform → Serve** to explore the site. There’s also light and dark mode and Mini-Satyam, a small on-page guide.
 
-To preview it locally, clone the repo and open `index.html` in your browser. Keep the stylesheet, JavaScript, and `assets/` folder alongside it. No build step is required.
+To preview it locally, clone the repo and open `index.html` in your browser. Serve the checkout with a static HTTP server (for example, `python -m http.server 8000`) and open the homepage. No build step is required.
 
 ## 21 Days of Data Engineering
 
 [Challenge hub](challenge/index.html) · [Day-wise source folders](challenge/)
 
-Each day has a separate folder with its date, lesson, scripts, styles and related media. The original lesson URLs redirect to the organized folders. Shared portfolio files stay at the root.
+Each day has a separate folder with its date, lesson, scripts, styles and related media. The original lesson URLs redirect to the organized folders. Shared components and images live in dedicated folders. Legacy HTML files at the root are small redirects, preserving old bookmarks and shared links.
+
+## Repository structure
+
+```text
+index.html             Homepage entry point
+pages/
+  home/                Homepage styles and scripts
+  journey/             Interactive ETL story
+  projects/            Project details and architecture viewer
+  certifications/      Credential gallery
+challenge/             21 day-wise lesson folders and challenge hub
+shared/                Shared styles, mascot guide and effects
+assets/                Images and diagrams, grouped by feature
+```
+
+Existing root-level HTML redirects are intentionally retained for backwards compatibility. Add new lesson files under the appropriate `challenge/day-NN/` folder.
