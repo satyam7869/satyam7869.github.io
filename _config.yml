@@ -1,0 +1,10 @@
+# Canonical portfolio pages are plain static HTML/CSS/JS.
+# Jekyll is enabled solely to publish the legacy redirects at their original URLs.
+optional_front_matter:
+  enabled: false
+readme_index:
+  enabled: false
+relative_links:
+  enabled: false
+titles_from_headings:
+  enabled: false
