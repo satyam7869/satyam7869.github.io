@@ -21,3 +21,9 @@ I build data pipelines that turn messy source data into reliable reporting. At I
 The portfolio is built with HTML, CSS, and vanilla JavaScript and hosted on GitHub Pages. The on-page pipeline is an interactive menu: follow **Ingest → Process → Transform → Serve** to explore the site. There’s also light and dark mode and Mini-Satyam, a small on-page guide.
 
 To preview it locally, clone the repo and open `index.html` in your browser. Keep the stylesheet, JavaScript, and `assets/` folder alongside it. No build step is required.
+
+## 21 Days of Data Engineering
+
+[Challenge hub](challenge/index.html) · [Day-wise source folders](challenge/)
+
+Each day has a separate folder with its date, lesson, scripts, styles and related media. The original lesson URLs redirect to the organized folders. Shared portfolio files stay at the root.

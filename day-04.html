@@ -1,29 +1,7 @@
 <!doctype html>
-<html lang="en" data-theme="dark"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Data Lake vs Warehouse vs Lakehouse | Satyam’s Data Lab</title>
-<meta name="description" content="Day 4: follow shopping mall data through a lake, a warehouse, or a lakehouse.">
-<link rel="icon" href="assets/mini-satyam-favicon.png">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch{}</script>
-<link rel="stylesheet" href="style-portfolio-v9.css?v=21"><link rel="stylesheet" href="corner-guide.css?v=1"><link rel="stylesheet" href="learning.css?v=2"><link rel="stylesheet" href="day-04.css?v=1">
-<script src="corner-guide.js?v=1" defer></script><script src="day-04.js?v=1" defer></script><link rel="stylesheet" href="lesson-standard.css?v=1"></head>
-<body><header class="learn-top"><a href="challenge.html">‹ Challenge</a><span>MINI SATYAM’S DATA LAB</span><button id="theme" type="button" aria-label="Switch to light mode">☀</button></header>
-<main class="learn-wrap" id="day-04">
-<div class="series-line"><span>21 DAYS OF DATA ENGINEERING</span><span>DAY 04 / 21</span></div>
-<div class="series-progress" role="progressbar" aria-label="Series progress" aria-valuenow="4" aria-valuemin="0" aria-valuemax="21"><i style="width:19.0476%"></i></div>
-<div class="intro"><div><p class="tag">FOUNDATIONS</p><h1>Data Lake vs Warehouse vs Lakehouse</h1><p class="lead">One shopping mall. Three ways to keep and use its data.</p></div><img src="assets/journey-carry.webp" width="190" height="220" alt="Mini Satyam carrying raw data"></div>
-<section class="lesson"><div class="section-label">01 · UNDERSTAND</div><h2>The mall after closing time</h2><p>The tills export receipts, entrances log footfall, and a store uploads a product photo. Finance wants yesterday’s sales. The data team wants to keep the original files for questions it hasn’t asked yet.</p>
-<div class="mall-grid"><article class="mall-card lake"><h3>Data lake</h3><p>Keep raw files of many types, often in object storage. Decide how to read and shape them when you need them.</p></article><article class="mall-card warehouse"><h3>Data warehouse</h3><p>Organize prepared data into tables designed for reliable SQL reporting and business analytics.</p></article><article class="mall-card lakehouse"><h3>Lakehouse</h3><p>Keep the lake’s flexibility and add managed tables over object storage, so teams can query curated data and update it reliably.</p></article></div></section>
-<a class="lesson video-lesson" id="original-post" href="https://www.linkedin.com/posts/satyamprajapati_21daysofdataengineering-dataengineering-activity-7540627118704197632-DO8i" target="_blank" rel="noopener noreferrer"><span>Watch the original Day 4 LinkedIn video</span><span aria-hidden="true">↗</span></a>
-<section class="lesson" aria-labelledby="lab-title"><div class="section-label">02 · TRY IT YOURSELF</div><h2 id="lab-title">Route the mall’s data</h2><p>Choose a destination. Then send the same four records and see what each design gives the mall. In this simulation the warehouse receives only prepared receipts; a real warehouse can also support other data and ingestion patterns.</p>
-<div class="mall-choices" id="routes" role="group" aria-label="Storage destination">
-<button type="button" data-mode="lake" aria-pressed="true">Lake</button><button type="button" data-mode="warehouse" aria-pressed="false">Warehouse</button><button type="button" data-mode="lakehouse" aria-pressed="false">Lakehouse</button>
-</div>
-<div class="mall-feed"><div><span class="section-label">INCOMING FEED</span><p>Receipt R-101 · ₹400<br>Receipt R-102 · ₹250<br>Footfall event · JSON<br>Product photo · JPG</p></div><div id="mall-result" class="mall-output lake" role="status" aria-atomic="true"><strong>Data lake selected</strong><p>Send the feed to inspect the result.</p></div></div>
-<div class="stage-actions"><button type="button" id="reset" class="secondary">Reset</button><button type="button" id="send" class="primary">Send 4 records</button></div>
-</section>
-<section class="lesson"><div class="section-label">03 · THINK LIKE AN ENGINEER</div><h2>Which would you choose?</h2><p>The mall wants to keep raw files and maintain a sales table on object storage. If a receipt is corrected later, it must be possible to update the matching table row reliably. Which option best fits that design?</p><div class="mall-choices" id="quiz" role="group" aria-label="Quiz options"><button type="button" data-answer="lake" aria-pressed="false">Data lake</button><button type="button" data-answer="warehouse" aria-pressed="false">Data warehouse</button><button type="button" data-answer="lakehouse" aria-pressed="false">Lakehouse</button></div><p id="answer" class="feedback" role="status" hidden></p></section>
-<section class="lesson"><div class="section-label">04 · INTERVIEW TAKEAWAY</div><h2>Say it in one breath</h2><p>A lake stores diverse raw data, a warehouse serves curated analytics, and a lakehouse adds transactional tables and governance on top of lake storage. The right choice depends on who uses the data and how it needs to change.</p><p><small>Further reading: <a href="https://aws.amazon.com/what-is/data-lake/" target="_blank" rel="noopener noreferrer">AWS: Data lakes</a> · <a href="https://aws.amazon.com/what-is/data-lakehouse/" target="_blank" rel="noopener noreferrer">AWS: Lakehouses</a></small></p>
-</section><section class="lesson discussion"><div class="section-label">05 · JOIN THE CONVERSATION</div><h2>Which storage architecture would you choose?</h2><p>If the mall only needed a daily revenue dashboard, would you keep a separate lake at all?</p><a class="linkedin" id="discussion-post" href="https://www.linkedin.com/posts/satyamprajapati_21daysofdataengineering-dataengineering-activity-7540627118704197632-DO8i" target="_blank" rel="noopener noreferrer"><span class="li" aria-hidden="true">in</span> Discuss on LinkedIn <span aria-hidden="true">↗</span></a></section>
-<footer><a href="challenge.html">Back to the 21 Days Challenge</a><a href="day-03.html">Previous: Batch vs Stream</a></footer>
-</main><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "95d57c0f8c2d4675906023997e78d437"}'></script></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 04: Data Lake vs Warehouse vs Lakehouse | Moved</title>
+<link rel="canonical" href="https://satyam7869.github.io/challenge/day-04/">
+<script>location.replace("challenge/day-04/"+location.search+location.hash);</script>
+<meta http-equiv="refresh" content="0;url=challenge/day-04/"></head>
+<body><p>This lesson has moved to <a href="challenge/day-04/">Day 04: Data Lake vs Warehouse vs Lakehouse</a>.</p></body></html>
