@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><base href="../../">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spark Driver vs Executors | Satyam’s Data Lab</title><meta name="description" content="Day 09. Follow a Spark count across four partitions.">
+<link rel="icon" href="assets/branding/mini-satyam-favicon.png"><script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch{}</script>
+<link rel="stylesheet" href="shared/style-portfolio-v9.css?v=21"><link rel="stylesheet" href="shared/corner-guide.css?v=1"><link rel="stylesheet" href="shared/learning.css?v=2"><link rel="stylesheet" href="challenge/day-09/day-09.css?v=1"><link rel="stylesheet" href="challenge/shared/lesson-standard.css?v=1">
+<script src="shared/corner-guide.js?v=1" defer></script><script src="challenge/day-09/day-09.js?v=1" defer></script>
+<link rel="canonical" href="https://satyam7869.github.io/challenge/day-09/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spark Driver vs Executors | Satyam’s Data Lab">
+<meta property="og:description" content="Day 09. Follow a Spark count across four partitions.">
+<meta property="og:url" content="https://satyam7869.github.io/challenge/day-09/">
+<meta property="og:image" content="https://satyam7869.github.io/assets/branding/portfolio-social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="shared/ga4-consent.js?v=1"></script>
+<script defer src="shared/engagement.js?v=2"></script>
+<link rel="stylesheet" href="shared/learning-progress.css?v=1"><script defer src="shared/learning-progress.js?v=2"></script>
+</head>
+<body><header class="learn-top"><a href="challenge/">‹ Challenge</a><span>MINI SATYAM’S DATA LAB</span><button id="theme" type="button" aria-label="Switch to light mode">☀</button></header>
+<main class="learn-wrap" id="day-09">
+<div class="series-line"><span>21 DAYS OF DATA ENGINEERING</span><span>DAY 09 / 21</span></div><div class="series-progress" role="progressbar" aria-label="Series progress" aria-valuenow="9" aria-valuemin="0" aria-valuemax="21"><i style="width:42.857%"></i></div>
+<div class="intro"><div><p class="tag">SPARK FOUNDATIONS · TASK SCHEDULING</p><h1>Spark Driver vs Executors</h1><p class="lead">You run <code>df.count()</code>. Who actually counts the rows in each partition?</p></div><img src="challenge/day-09/assets/mini-satyam-driver.png" alt="Mini Satyam reviewing a task"></div>
+<section class="lesson"><div class="section-label">01 · UNDERSTAND</div><h2>Who does what?</h2><p>Imagine four cashiers counting receipts at separate counters. The manager assigns the work. Each cashier reports a count, so nobody has to carry every receipt to the manager’s desk.</p>
+<div class="concepts"><article><h3>Driver</h3><p>Plans the work, schedules tasks and tracks their progress. It receives the final count.</p></article><article><h3>Executors</h3><p>Run tasks on worker nodes. Each counting task reads one partition and produces a partial count.</p></article></div></section><a class="lesson video-lesson" id="original-post" href="https://lnkd.in/p/g856BFa4" target="_blank" rel="noopener noreferrer"><span>Watch the original Day 9 LinkedIn video</span></a>
+<section class="lesson"><div class="section-label">02 · TRY IT YOURSELF</div><h2>Count the orders</h2><p>Each row represents one order. Choose how many cores are available for four counting tasks. Each task uses one core.</p>
+<div class="config"><label for="cores">Available cores</label><select id="cores"><option>1</option><option>2</option><option selected>4</option><option>32</option></select></div>
+<div id="grid"></div><button class="primary" id="run">Run df.count()</button><p id="msg" aria-live="polite"></p></section>
+<section class="lesson"><div class="section-label">03 · THINK LIKE AN ENGINEER</div><h2>32 cores, four tasks</h2><p>How many tasks from this stage can run at once?</p><div id="quiz"><button>1</button><button>4</button><button>32</button></div><p id="feedback" aria-live="polite"></p></section>
+<section class="lesson"><div class="section-label">04 · INTERVIEW TAKEAWAY</div><h2>Explain it in one breath</h2><p>The driver coordinates a Spark application and schedules tasks. Executors are processes on worker nodes that run tasks and can cache data for reuse.</p><p>For this count, Spark combines the partial counts in a final aggregation on an executor and returns the result to the driver.</p></section>
+<section class="lesson compact discussion"><div class="section-label">05 · JOIN THE CONVERSATION</div><h2>What if one partition is huge?</h2><p>Three tasks finish in seconds. The fourth takes ten minutes. What would you check first in the Spark UI?</p><a class="linkedin" id="discuss-post" href="https://lnkd.in/p/g856BFa4" target="_blank" rel="noopener noreferrer"><span class="li" aria-hidden="true">in</span> Discuss on LinkedIn </a></section>
+<section class="lesson-finish" aria-labelledby="lesson-finish-title"><div><span class="tag">YOUR LEARNING PROGRESS</span><h2 id="lesson-finish-title">Ready to continue?</h2><p id="lesson-status">Mark this lesson complete when you have understood the concept and tried the exercise.</p></div><div class="finish-actions"><button class="primary" type="button" id="complete-lesson">Mark lesson complete</button><a class="secondary" id="next-lesson" href="challenge/" hidden>Next lesson</a></div></section>
+<footer><a href="challenge/">Back to the 21 Days Challenge</a><a href="challenge/day-08/">Previous: Apache Spark</a></footer></main><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token":"95d57c0f8c2d4675906023997e78d437"}'></script></body></html>
