@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><base href="../../">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spark Partitions &amp; Parallelism | Satyam’s Data Lab</title><meta name="description" content="Day 10. Experiment with Spark partitions and parallelism.">
+<link rel="icon" href="assets/branding/mini-satyam-favicon.png"><script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch{}</script>
+<link rel="stylesheet" href="shared/style-portfolio-v9.css?v=21"><link rel="stylesheet" href="shared/corner-guide.css?v=1"><link rel="stylesheet" href="shared/learning.css?v=2"><link rel="stylesheet" href="challenge/day-10/day-10.css?v=1"><link rel="stylesheet" href="challenge/shared/lesson-standard.css?v=1">
+<script src="shared/corner-guide.js?v=1" defer></script><script src="challenge/day-10/day-10.js?v=1" defer></script>
+<link rel="canonical" href="https://satyam7869.github.io/challenge/day-10/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spark Partitions &amp; Parallelism | Satyam’s Data Lab">
+<meta property="og:description" content="Day 10. Experiment with Spark partitions and parallelism.">
+<meta property="og:url" content="https://satyam7869.github.io/challenge/day-10/">
+<meta property="og:image" content="https://satyam7869.github.io/assets/branding/portfolio-social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="shared/ga4-consent.js?v=1"></script>
+<script defer src="shared/engagement.js?v=2"></script>
+<link rel="stylesheet" href="shared/learning-progress.css?v=1"><script defer src="shared/learning-progress.js?v=3"></script>
+</head>
+<body><header class="learn-top"><a href="challenge/">‹ Challenge</a><span>MINI SATYAM’S DATA LAB</span><button id="theme" type="button" aria-label="Switch to light mode">☀</button></header>
+<main class="learn-wrap" id="day-10">
+<div class="series-line"><span>21 DAYS OF DATA ENGINEERING</span><span>DAY 10 / 21</span></div><div class="series-progress" role="progressbar" aria-label="Series progress" aria-valuenow="10" aria-valuemin="0" aria-valuemax="21"><i style="width:47.619%"></i></div>
+<div class="intro"><div><p class="tag">SPARK FOUNDATIONS · PARALLELISM</p><h1>Spark Partitions &amp; Parallelism</h1><p class="lead">32 cores available. Only four busy. Where did the other 28 go?</p></div><img src="challenge/day-10/assets/mini-satyam-partitions.png" alt="Mini Satyam surprised by the idle cores"></div>
+<section class="lesson"><div class="section-label">01 · UNDERSTAND</div><h2>Four tasks can only keep four cores busy</h2><p>Imagine a warehouse with 32 packers and four sealed orders. Each order goes to one packer. Until you split the work into smaller jobs, 28 people have nothing to pack.</p><div class="concepts"><article><h3>Partition</h3><p>A logical slice of data. Four equal partitions split 500 GB into 125 GB each.</p></article><article><h3>Parallelism</h3><p>The number of tasks running at once. Each task in this example processes one partition using one core.</p></article></div></section><a class="lesson video-lesson" id="original-post" href="https://lnkd.in/p/gEbmbE56" target="_blank" rel="noopener noreferrer"><span>Watch the original Day 10 LinkedIn video</span></a>
+<section class="lesson"><div class="section-label">02 · TRY IT YOURSELF</div><h2>Put the idle cores to work</h2><p>Keep 32 cores and try 4, 32 and 3,200 partitions. Watch when the number of active cores stops rising.</p>
+<div class="config"><label for="cores">Available cores</label><select id="cores"><option>4</option><option>8</option><option>16</option><option selected>32</option><option>64</option></select><label for="parts">Partitions</label><select id="parts"><option>4</option><option>8</option><option>16</option><option>32</option><option>320</option><option value="3200">3,200</option></select></div>
+<div class="rack"><div id="readout" aria-live="polite"></div><div id="chips" aria-hidden="true"></div><div id="stats"></div></div><p id="hint"></p><small>Illustration with equal partitions, one core per task and no competing jobs. Batches assume equal task durations.</small></section>
+<section class="lesson"><div class="section-label">03 · THINK LIKE AN ENGINEER</div><h2>Will doubling the cores help?</h2><p>With 32 partitions and 32 available cores, how many more tasks could run at once if you added another 32 cores?</p><div id="quiz"><button>0</button> <button>16</button> <button>32</button></div><p id="feedback" aria-live="polite"></p></section>
+<section class="lesson"><div class="section-label">04 · INTERVIEW TAKEAWAY</div><h2>What limits parallelism?</h2><p>A partition is a logical slice of a distributed dataset. For this stage, simultaneous tasks are limited by the smaller of the partition count and available task slots.</p><p>Before calling <code>repartition()</code>, check task duration, spills and shuffle volume in the Spark UI. A shuffle moves data, and thousands of small tasks can add scheduling overhead.</p></section>
+<section class="lesson compact discussion"><div class="section-label">05 · JOIN THE CONVERSATION</div><h2>32, 320 or 3,200 partitions?</h2><p>For 500 GB on 32 cores, which would you test first? What metric would make you change your mind?</p><a class="linkedin" id="discuss-post" href="https://lnkd.in/p/gEbmbE56" target="_blank" rel="noopener noreferrer"><span class="li" aria-hidden="true">in</span> Discuss on LinkedIn </a></section>
+<section class="lesson-finish" aria-labelledby="lesson-finish-title"><div><span class="tag">YOUR LEARNING PROGRESS</span><h2 id="lesson-finish-title">Ready to continue?</h2><p id="lesson-status">Mark this lesson complete when you have understood the concept and tried the exercise.</p></div><div class="finish-actions"><button class="primary" type="button" id="complete-lesson">Mark lesson complete</button><a class="secondary" id="next-lesson" href="challenge/" hidden>Next lesson</a></div></section>
+<footer><a href="challenge/">Back to the 21 Days Challenge</a><a href="challenge/day-09/">Previous: Spark Driver vs Executors</a></footer></main><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token":"95d57c0f8c2d4675906023997e78d437"}'></script></body></html>
