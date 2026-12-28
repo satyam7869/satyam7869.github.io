@@ -17,5 +17,5 @@ document.getElementById('complete-lesson')?.addEventListener('click',complete);
 document.getElementById('reset-learning')?.addEventListener('click',()=>{if(confirm('Reset your lesson progress on this device?')){save({done:[],last:null});renderHub()}});
 addEventListener('storage',e=>{if(e.key===KEY){renderHub();renderLesson()}});
 renderHub();renderLesson();renderToday();
-if(!hub&&(lesson||document.getElementById('today-link')))fetch(new URL('challenge/',document.baseURI),{credentials:'same-origin'}).then(r=>r.ok?r.text():Promise.reject()).then(s=>{const p=list(new DOMParser().parseFromString(s,'text/html'));if(p.length){published=p;renderToday();renderLesson()}}).catch(()=>{});
+if(!hub&&(lesson||document.getElementById('today-link')))fetch(new URL('challenge/',document.baseURI),{credentials:'same-origin',cache:'no-cache'}).then(r=>r.ok?r.text():Promise.reject()).then(s=>{const p=list(new DOMParser().parseFromString(s,'text/html'));if(p.length>=published.length){published=p;renderToday();renderLesson()}}).catch(()=>{});
 })();
