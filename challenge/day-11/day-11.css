@@ -23,8 +23,6 @@
 #chips i{font-style:normal;text-align:center;padding:9px 0;background:#213149;color:#bfcede;border:1px solid #3c526b;border-radius:7px}
 #chips i.busy{color:#9affda;background:#094940;border-color:#4cd7b0}
 #readout{color:#68ffce}#stats{color:#7ddfff}#quiz button:focus{outline:2px solid var(--accent)}.config select{max-width:100%}
-#day-11 summary{color:var(--accent);cursor:pointer;font-weight:700}
-#day-11 video{display:block;margin:16px auto 0;width:min(100%,340px);border-radius:16px}
 #board{display:grid;gap:7px;margin:15px 0}
 #board>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);padding:12px;border-radius:12px}
 #board b{min-width:95px;font-size:.86rem}
