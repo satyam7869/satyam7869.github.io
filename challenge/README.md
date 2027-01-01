@@ -18,13 +18,13 @@ One folder per day, in the original publication order. Each released day contain
 | [Day 06](day-06/) | 2026-12-23 | Data Quality | Published |
 | [Day 07](day-07/) | 2026-12-24 | Data Pipeline & Orchestration | Published |
 | [Day 08](day-08/) | 2026-12-25 | Apache Spark | Published |
-| [Day 09](day-09/) | 2026-12-26 | Spark Driver & Executors | Planned |
-| [Day 10](day-10/) | 2026-12-27 | Data Partitioning | Planned |
-| [Day 11](day-11/) | 2026-12-28 | Shuffle in Spark | Planned |
-| [Day 12](day-12/) | 2026-12-29 | Data Skew | Planned |
-| [Day 13](day-13/) | 2026-12-30 | Broadcast Join | Planned |
-| [Day 14](day-14/) | 2026-12-31 | CSV vs Parquet | Planned |
-| [Day 15](day-15/) | 2027-01-01 | Delta Lake | Planned |
+| [Day 09](day-09/) | 2026-12-26 | Spark Driver & Executors | Published |
+| [Day 10](day-10/) | 2026-12-27 | Data Partitioning | Published |
+| [Day 11](day-11/) | 2026-12-28 | Shuffle in Spark | Published |
+| [Day 12](day-12/) | 2026-12-29 | Data Skew | Published |
+| [Day 13](day-13/) | 2026-12-30 | Broadcast Join | Published |
+| [Day 14](day-14/) | 2026-12-31 | CSV vs Parquet | Published |
+| [Day 15](day-15/) | 2027-01-01 | Delta Lake | Published |
 | [Day 16](day-16/) | 2027-01-02 | Apache Kafka | Planned |
 | [Day 17](day-17/) | 2027-01-03 | Apache Airflow | Planned |
 | [Day 18](day-18/) | 2027-01-04 | AWS S3, Glue & Athena | Planned |
