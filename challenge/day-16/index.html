@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><base href="../../">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apache Kafka | Satyam’s Data Lab</title><meta name="description" content="Day 16. Explore Kafka partitions, consumer groups and event ordering.">
+<link rel="icon" href="assets/branding/mini-satyam-favicon.png"><script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch{}</script>
+<link rel="stylesheet" href="shared/style-portfolio-v9.css?v=21"><link rel="stylesheet" href="shared/corner-guide.css?v=1"><link rel="stylesheet" href="shared/learning.css?v=2"><link rel="stylesheet" href="challenge/day-16/day-16.css?v=1"><link rel="stylesheet" href="challenge/shared/lesson-standard.css?v=1">
+<script src="shared/corner-guide.js?v=1" defer></script><script src="challenge/day-16/day-16.js?v=1" defer></script>
+<link rel="canonical" href="https://satyam7869.github.io/challenge/day-16/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Apache Kafka | Satyam’s Data Lab">
+<meta property="og:description" content="Day 16. Explore Kafka partitions, consumer groups and event ordering.">
+<meta property="og:url" content="https://satyam7869.github.io/challenge/day-16/">
+<meta property="og:image" content="https://satyam7869.github.io/assets/branding/portfolio-social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="shared/ga4-consent.js?v=1"></script>
+<script defer src="shared/engagement.js?v=2"></script>
+<link rel="stylesheet" href="shared/learning-progress.css?v=1"><script defer src="shared/learning-progress.js?v=10"></script>
+</head>
+<body><header class="learn-top"><a href="challenge/">‹ Challenge</a><span>MINI SATYAM’S DATA LAB</span><button id="theme" type="button" aria-label="Switch to light mode">☀</button></header>
+<main class="learn-wrap lab" id="day-16"><div class="series-line"><span>21 DAYS OF DATA ENGINEERING</span><span>DAY 16 / 21</span></div><div class="series-progress" role="progressbar" aria-label="Series progress" aria-valuenow="16" aria-valuemin="0" aria-valuemax="21"><i style="width:76.190%"></i></div>
+<div class="intro"><div><p class="tag">EVENT STREAMING · CONSUMER GROUPS</p><h1>Apache Kafka</h1><p class="lead">Can two apps read the same order?</p></div><img class="lesson-mascot" src="challenge/shared/mascots/day-16.webp" alt="Mini Satyam illustrating Day 16" width="190" height="238"></div>
+<section class="lesson"><div class="section-label">01 · UNDERSTAND</div><h2>One stream, independent readers</h2><p>An order arrives once. Billing needs to charge the customer and analytics needs to count the sale. Separate consumer groups allow both applications to read the same event independently.</p></section><div class="lesson pending">Day 16 LinkedIn carousel <small>Link coming soon</small></div>
+<section class="lesson"><div class="section-label">02 · TRY IT YOURSELF</div><h2>Assign the partitions</h2><p>A topic has four partitions. Try different numbers of consumers in a single group with a standard group subscription.</p><div class="choices"><button data-flow="4 partitions → 1 active → 0 idle" data-reason="One consumer reads all four partitions.">1 consumer</button><button data-flow="4 partitions → 4 active → 0 idle" data-reason="Each consumer can own one partition.">4 consumers</button><button data-flow="4 partitions → 4 active → 2 idle" data-reason="Extra consumers wait because each partition has one owner in this group.">6 consumers</button></div><div class="route"><strong></strong><span>→</span><strong></strong><span>→</span><strong></strong></div><div class="result" aria-live="polite"></div></section>
+<section class="lesson"><div class="section-label">03 · THINK LIKE AN ENGINEER</div><h2>Where does Kafka guarantee record order by offset?</h2><div class="answers" data-why="Use a consistent key to route related events to the same partition when ordering matters."><button data-correct="yes">A. Within a partition</button><button data-correct="no">B. Across every topic</button><button data-correct="no">C. Across all partitions</button></div><div class="reaction" aria-live="polite"></div></section>
+<section class="lesson"><div class="section-label">04 · INTERVIEW TAKEAWAY</div><p>Kafka is a distributed event streaming platform. Producers append records to topic partitions and consumers track their positions using offsets.</p></section>
+<section class="lesson compact discussion"><div class="section-label">05 · JOIN THE CONVERSATION</div><h2>How would you let a new analytics app replay retained events?</h2><span class="linkedin" aria-disabled="true"><span class="li">in</span> Discussion coming soon</span></section><section class="lesson-finish" aria-labelledby="lesson-finish-title"><div><span class="tag">YOUR LEARNING PROGRESS</span><h2 id="lesson-finish-title">Ready to continue?</h2><p id="lesson-status">Mark this lesson complete when you have understood the concept and tried the exercise.</p></div><div class="finish-actions"><button class="primary" type="button" id="complete-lesson">Mark lesson complete</button><a class="secondary" id="next-lesson" href="challenge/" hidden>Next lesson</a></div></section>
+<footer><a href="challenge/">Back to the 21 Days Challenge</a><a href="challenge/day-15/">Previous: Delta Lake</a></footer></main><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token":"95d57c0f8c2d4675906023997e78d437"}'></script></body></html>

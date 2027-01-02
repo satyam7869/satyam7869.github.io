@@ -25,7 +25,7 @@ One folder per day, in the original publication order. Each released day contain
 | [Day 13](day-13/) | 2026-12-30 | Broadcast Join | Published |
 | [Day 14](day-14/) | 2026-12-31 | CSV vs Parquet | Published |
 | [Day 15](day-15/) | 2027-01-01 | Delta Lake | Published |
-| [Day 16](day-16/) | 2027-01-02 | Apache Kafka | Planned |
+| [Day 16](day-16/) | 2027-01-02 | Apache Kafka | Published |
 | [Day 17](day-17/) | 2027-01-03 | Apache Airflow | Planned |
 | [Day 18](day-18/) | 2027-01-04 | AWS S3, Glue & Athena | Planned |
 | [Day 19](day-19/) | 2027-01-05 | Snowflake | Planned |
